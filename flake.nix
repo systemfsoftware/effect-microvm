@@ -45,7 +45,7 @@
           default = pkgs.mkShell {
             packages = [
               dprint.packages.${system}.default
-              pkgs.nodejs_24
+              pkgs.nodejs_26
               pkgs.pnpm_12
               pnpm-release-management.packages.${system}.release-tools
               pnpm-release-management.packages.${system}.sandbox
