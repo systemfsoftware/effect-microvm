@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - A supported system: the flake builds only on `x86_64-linux` and `aarch64-linux`.
-- Nix with flakes, for `nix develop`. The dev shell provides Node.js 24, pnpm 12 and dprint.
+- Nix with flakes, for `nix develop`. The dev shell provides Node.js 26, pnpm 12 and dprint.
 - Hardware virtualization with KVM access, only for the smoke journey and the integration tests that boot a guest.
 
 ## Setup
