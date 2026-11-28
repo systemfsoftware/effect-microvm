@@ -16,12 +16,12 @@ permissions:
 
 jobs:
   checks:
-    uses: systemfsoftware/systemfsoftware/.github/workflows/reusable-ci.yml@7544b79a7f94d783ba7832bc7b07a413d5c60793
+    uses: systemfsoftware/systemfsoftware/.github/workflows/reusable-ci.yml@9e947ae10f72d9614e9dbd702bd2c424aceb7099
     with:
       commitlint: true
       changeset: true
       fast: |
-        s=0; ./bin/dprint check || s=1
+        s=0; dprint check || s=1
         export TURBO_SCM_BASE="$BASE" TURBO_SCM_HEAD="$HEAD"
         pnpm exec turbo run --concurrency=${TURBO_CONCURRENCY:-50%} --continue build lint typecheck test:types api:check attw --affected || s=1
         exit $s

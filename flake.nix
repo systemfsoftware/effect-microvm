@@ -7,13 +7,13 @@
   };
 
   inputs = {
-    # Core at a full commit, for its dprint build and its nixpkgs.
     core.url = "github:systemfsoftware/systemfsoftware/15b4d2ab1e2af0a154fad2b9af7bd1f6449b3606";
     nixpkgs.follows = "core/nixpkgs";
     pnpm-release-management.url = "github:systemfsoftware/pnpm-release-management/43f24b21b3c475acd03eb576bba6cf48d7ca8e2f";
+    dprint.url = "github:systemfsoftware/dprint";
   };
 
-  outputs = { self, nixpkgs, core, pnpm-release-management }:
+  outputs = { self, nixpkgs, core, pnpm-release-management, dprint }:
     let
       lib = nixpkgs.lib;
       systems = [ "x86_64-linux" "aarch64-linux" ];
@@ -29,11 +29,7 @@
         };
     in
     {
-      packages = forEachSystem (pkgs:
-        let system = pkgs.stdenv.hostPlatform.system; in
-        workspaceOf pkgs // {
-          inherit (core.packages.${system}) dprint;
-        });
+      packages = forEachSystem workspaceOf;
 
       checks = forEachSystem (pkgs: {
         consumer-store = pnpm-release-management.lib.mkPnpmConsumerStore {
@@ -48,7 +44,7 @@
         let system = pkgs.stdenv.hostPlatform.system; in {
           default = pkgs.mkShell {
             packages = [
-              core.packages.${system}.dprint
+              dprint.packages.${system}.default
               pkgs.nodejs_24
               pkgs.pnpm_12
               pnpm-release-management.packages.${system}.release-tools
