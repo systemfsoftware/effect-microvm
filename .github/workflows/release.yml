@@ -22,7 +22,7 @@ permissions:
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
-    uses: systemfsoftware/pnpm-release-management/.github/workflows/release.yml@9615867c17489fb04be8bc74f568659d687df612
+    uses: systemfsoftware/pnpm-release-management/.github/workflows/release.yml@c46dd3c7b0512563417068994e300d64b413241f
     with:
       ci-workflow: ci.yml
       npm-publish: true
