@@ -1,5 +1,15 @@
 # @systemfsoftware/effect-microsandbox
 
+## 6.1.1
+
+### Patch Changes
+
+- Requires `@effect/platform-node` 4.2.1 or later.
+
+- Depends on `@systemfsoftware` packages through caret ranges on versions published to npm, so the package installs from the npm registry.
+
+- Releases are versioned by pnpm from this version on. The published code is unchanged.
+
 ## 6.1.0
 
 Requires Effect ^4.1.2. Released as 6.0.0 and 2.0.0; their changelogs carry the entry.

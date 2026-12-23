@@ -1,0 +1,10 @@
+"@systemfsoftware/effect-daemon-microvm@2.0.2":
+  dir: packages/effect-daemon-microvm
+  intents:
+    - packages-from-npm
+"@systemfsoftware/effect-microsandbox@6.1.1":
+  dir: packages/effect-microsandbox
+  intents:
+    - effect-4-2
+    - packages-from-npm
+    - pnpm-versioning
