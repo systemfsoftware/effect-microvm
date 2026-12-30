@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# check [--static]: the repository's one gate. With no option it gives the runner KVM access and runs pnpm check:ci,
-# the static checks over the whole workspace and every package's tests; with --static it runs the formatter and the
-# affected build, lint, typecheck, type tests, API and attw tasks, reading the pull request's BASE and HEAD commits.
+# check [--static]: the repository's one gate. With no option it gives the runner KVM access, runs pnpm check:ci (the
+# static checks over the whole workspace and every package's tests), then runs the real microVM smoke journeys; with
+# --static it runs the formatter and the affected build, lint, typecheck, type tests, API and attw tasks, reading the
+# pull request's BASE and HEAD commits.
 set -uo pipefail
 mode="${1:-}"
 if [ "$mode" = "" ]; then
   echo 'KERNEL=="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
-  sudo udevadm control --reload-rules
-  sudo udevadm trigger
-  exec pnpm check:ci
+  sudo udevadm control --reload-rules || exit "$?"
+  sudo udevadm trigger || exit "$?"
+  pnpm check:ci || exit "$?"
+  pnpm --filter @systemfsoftware/effect-microsandbox smoke 2>&1 | tee /tmp/smoke.log || exit "$?"
+  grep -q "all journeys green" /tmp/smoke.log
 fi
 if [ "$mode" != "--static" ]; then
   echo "usage: scripts/check [--static]" >&2
