@@ -2,9 +2,17 @@
   dir: packages/effect-daemon-microvm
   intents:
     - packages-from-npm
+"@systemfsoftware/effect-daemon-microvm@3.0.0":
+  dir: packages/effect-daemon-microvm
+  intents:
+    - require-node-26
 "@systemfsoftware/effect-microsandbox@6.1.1":
   dir: packages/effect-microsandbox
   intents:
     - effect-4-2
     - packages-from-npm
     - pnpm-versioning
+"@systemfsoftware/effect-microsandbox@7.0.0":
+  dir: packages/effect-microsandbox
+  intents:
+    - require-node-26
