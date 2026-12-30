@@ -12,6 +12,7 @@ if [ "$mode" = "" ]; then
   pnpm check:ci || exit "$?"
   pnpm --filter @systemfsoftware/effect-microsandbox smoke 2>&1 | tee /tmp/smoke.log || exit "$?"
   grep -q "all journeys green" /tmp/smoke.log
+  exit "$?"
 fi
 if [ "$mode" != "--static" ]; then
   echo "usage: scripts/check [--static]" >&2
