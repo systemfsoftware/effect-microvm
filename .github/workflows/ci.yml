@@ -1,14 +1,10 @@
 name: CI
 
-# One job per pull request. A pull request runs `pnpm check:static`; a Mergify queue draft (head ref
-# `mergify/merge-queue/*`) and a push to main run `pnpm check:ci`, the static checks plus the whole test suite, with
-# KVM granted because the suites boot microVMs.
-# Mergify builds its drafts as pull requests, so there is no merge_group trigger. The squash-message lint
-# and the change-intent check are steps of the same job. A newer push to a pull request cancels its older run.
 on:
   push:
-    branches: [main, beta]
+    branches: [mergify/merge-queue/**]
   pull_request:
+    types: [opened, reopened, synchronize]
   workflow_dispatch:
 
 permissions:
@@ -16,23 +12,14 @@ permissions:
 
 jobs:
   checks:
-    uses: systemfsoftware/systemfsoftware/.github/workflows/reusable-ci.yml@f441c5cbf5757f87c2b54ab6c0f39c7471d9ad14
+    uses: systemfsoftware/systemfsoftware/.github/workflows/reusable-ci.yml@dbfb4810246e886f718888230c6dd6f31b363454
     with:
       commitlint: true
       changeset: true
-      fast: |
-        s=0; dprint check || s=1
-        export TURBO_SCM_BASE="$BASE" TURBO_SCM_HEAD="$HEAD"
-        pnpm exec turbo run --concurrency=${TURBO_CONCURRENCY:-50%} --continue build lint typecheck test:types api:check attw --affected || s=1
-        exit $s
-      full: |
-        echo 'KERNEL=="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
-        sudo udevadm control --reload-rules
-        sudo udevadm trigger
-        pnpm check:ci
+      fast: scripts/check --static
+      full: scripts/check
 
   smoke:
-    # Heavy: the real-microVM journeys run on main and on demand, never before the merge.
     name: smoke · effect-microsandbox journeys (real microVM)
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
